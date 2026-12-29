@@ -1,8 +1,8 @@
 use std::env;
 use std::process::ExitCode;
 
-use probe::audio::{probe_audio_stream};
-use probe::audio::error::ParseError;
+use mprobe::audio::{probe_audio_stream};
+use mprobe::audio::error::ParseError;
 
 
 fn main() -> ExitCode {
