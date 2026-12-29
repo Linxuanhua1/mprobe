@@ -1,12 +1,10 @@
 [package]
-name = "probe"
+name = "mprobe"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bitstream-io = "4.10.0"
 crc = "3.4.0"
-deku = "0.20.3"
 strum = { version = "0.28", features = ["derive"] }
 thiserror = "2.0.21"
 
