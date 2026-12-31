@@ -1,4 +1,4 @@
-use mprobe::audio::audio_model::AudioContainer;
+use mprobe::audio::AudioContainer;
 use std::fs::File;
 use std::io::Read;
 

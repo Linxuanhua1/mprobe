@@ -64,6 +64,10 @@ impl<'a> BitReader<'a> {
         Some(val)
     }
 
+    pub fn read_bytes(&mut self, n: usize) -> Option<u64>{
+        self.read_bits(n*8)
+    }
+
     pub fn read_bool(&mut self) -> Option<bool> {
         self.read_bits(1).map(|v| v != 0)
     }

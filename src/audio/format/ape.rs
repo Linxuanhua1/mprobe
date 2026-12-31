@@ -209,7 +209,7 @@ use std::{
     path::Path,
 };
 
-use crate::audio::audio_model::AudioInfo;
+use crate::audio::AudioInfo;
 
 #[repr(C)]
 #[derive(Default)]

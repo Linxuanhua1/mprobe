@@ -1,11 +1,13 @@
-use super::format::ape::ApeInfo;
-use super::format::tak::TakInfo;
+use super::format::{ApeInfo, TakInfo, TtaInfo};
 use strum::{VariantArray, FromRepr};
+use thiserror::Error;
+use super::format::{ApeParseError, TakParseError, TtaParseError};
 
 #[derive(Debug)]
 pub enum AudioInfo {
     Ape(ApeInfo),
     Tak(TakInfo),
+    Tta(TtaInfo),
 }
 
 #[derive(Debug, FromRepr)]
@@ -77,9 +79,6 @@ pub enum AudioContainer {
 impl AudioContainer {
     /// 从魔术头识别音频容器类型
     pub fn detect(magic_header: &[u8]) -> Option<AudioContainer> {
-        // dff是FRM8，dsf是DSD ，wavpack是wvpk，flac是fLaC，ape是MAC 或者MACF
-        // mp3是16进制数字FF FB/FA开头，opus是OggS，tak是tBaK，tta是TTA1，wav是RIFF
-        // aiff、alac、aac、wma、ogg晚点处理
         match magic_header {
             [b'f', b'L', b'a', b'C', ..] => return Some(AudioContainer::Flac),
             [b'M', b'A', b'C', b' ' | b'F', ..] => return Some(AudioContainer::Ape),
@@ -121,4 +120,28 @@ pub enum Codec {
 pub enum CompressionType {
     Lossless,
     Lossy,
+}
+
+#[derive(Debug, Error)]
+pub enum ParseError {
+    #[error("缺少必要的参数，用法: <program> <input_file>")]
+    MissingArgument,
+    #[error("不支持的音频容器")]
+    UnsupportedAudioContainer,
+    #[error("不支持的采样率：{0} Hz")]
+    UnsupportedSampleRate(u32),
+    #[error("不支持的位深：{0} bit")]
+    UnsupportedBitDepth(u16),
+
+    #[error("文件读取失败：{0}")]
+    Io(#[from] std::io::Error),
+
+    #[error(transparent)]
+    ApeParseError(#[from] ApeParseError),
+
+    #[error(transparent)]
+    TakParseError(#[from] TakParseError),
+
+    #[error(transparent)]
+    TtaParseError(#[from] TtaParseError),
 }

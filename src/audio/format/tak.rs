@@ -10,8 +10,7 @@ use strum::{FromRepr, VariantArray};
 use thiserror::Error;
 
 use crate::binary::read_u24_le;
-use crate::audio::audio_model::AudioInfo;
-use crate::audio::error::ParseError;
+use crate::audio::{ParseError, AudioInfo};
 
 use tak_encoderinfo_frame::TakEncoderInfoFrame;
 use tak_lastframeinfo_frame::TakLastFrameInfoFrame;

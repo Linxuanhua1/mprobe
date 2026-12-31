@@ -1,17 +1,14 @@
-pub mod error;
+mod audio_model;
 mod format;
-pub mod audio_model;
+
+// re-export
+pub use audio_model::{AudioContainer, AudioInfo, ParseError};
 
 use std::fs::File;
 use std::io::{BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
 
-use error::ParseError;
-use format::ApeInfo;
-use audio_model::{AudioContainer, AudioInfo};
-
-use crate::audio::format::tak::TakInfo;
-
+use format::{ApeInfo, TakInfo, TtaInfo};
 
 pub fn probe_audio_stream(file_path: impl AsRef<Path>) -> Result<AudioInfo, ParseError> {
     let audio_file = File::open(file_path.as_ref())?;
@@ -31,6 +28,7 @@ pub fn probe_audio_stream(file_path: impl AsRef<Path>) -> Result<AudioInfo, Pars
         AudioContainer::Ape => ApeInfo::read_ape_info(file_path).map_err(Into::into),
         AudioContainer::Tak => TakInfo::read_tak_info(&mut reader, pos),
         // AudioContainer::Tak => TakParser.parse(reader, pos),
+        AudioContainer::Tta => TtaInfo::read_tta_info(&mut reader, pos),
         _ => {
             unimplemented!()
         }

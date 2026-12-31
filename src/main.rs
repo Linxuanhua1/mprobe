@@ -2,7 +2,7 @@ use std::env;
 use std::process::ExitCode;
 
 use mprobe::audio::{probe_audio_stream};
-use mprobe::audio::error::ParseError;
+use mprobe::audio::ParseError;
 
 
 fn main() -> ExitCode {
